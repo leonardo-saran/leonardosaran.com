@@ -173,12 +173,13 @@ hr { border: none; border-top: 1px solid var(--color-border); margin: var(--spac
   z-index: 1000;
 }
 
-/* Main focus indicator: visible when the skip link activates the region
-   (task-095): same outline language as the rest of the site. */
-main:focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: -2px;
-  border-radius: var(--radius-sm);
+/* Elements that only take focus from code or the skip link (main, the
+   section h1 after a route change: tabindex="-1") never draw a ring. Safari
+   matched :focus-visible on them and boxed the content and the page title.
+   Real controls keep their :focus-visible rings. */
+[tabindex="-1"]:focus,
+[tabindex="-1"]:focus-visible {
+  outline: none;
 }
 
 /* Native anchor fallback + programmatic scroll land below the sticky header
@@ -1012,7 +1013,7 @@ details.post-tags[open] .post-tags-chevron {
 }
 
 /* ===== FOCUS VISIBLE ===== */
-:focus-visible {
+:focus-visible:not([tabindex="-1"]) {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
